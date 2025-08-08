@@ -21,17 +21,27 @@ ext {
     hibernateVersion = '7.0.0.Final'
     thymeleafVersion = '3.1.3.RELEASE'
     jaxbVersion = '4.0.5'
+    postgresqlVersion = '42.7.7'
+    lombokVersion = '1.18.38'
 }
 
 dependencies {
-    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
-    implementation "org.hibernate:hibernate-core:${hibernateVersion}"
-    implementation "org.glassfish.jaxb:jaxb-runtime:${jaxbVersion}"
     implementation "org.springframework:spring-core:${springVersion}"
     implementation "org.springframework:spring-context:${springVersion}"
     implementation "org.springframework:spring-web:${springVersion}"
     implementation "org.springframework:spring-webmvc:${springVersion}"
-    implementation "org.thymeleaf:thymeleaf-spring5:${thymeleafVersion}"
+    implementation "org.springframework:spring-orm:${springVersion}"
+
+    implementation "org.hibernate:hibernate-core:${hibernateVersion}"
+    implementation "org.glassfish.jaxb:jaxb-runtime:${jaxbVersion}"
+
+    implementation "org.thymeleaf:thymeleaf-spring6:${thymeleafVersion}"
+    implementation "org.postgresql:postgresql:${postgresqlVersion}"
+
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
