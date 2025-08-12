@@ -23,6 +23,7 @@ ext {
     jaxbVersion = '4.0.5'
     postgresqlVersion = '42.7.7'
     lombokVersion = '1.18.38'
+    flywayVersion = '11.10.5'
 }
 
 dependencies {
@@ -37,6 +38,8 @@ dependencies {
 
     implementation "org.thymeleaf:thymeleaf-spring6:${thymeleafVersion}"
     implementation "org.postgresql:postgresql:${postgresqlVersion}"
+
+    implementation "org.flywaydb:flyway-core:${flywayVersion}"
 
     compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
