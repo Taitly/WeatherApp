@@ -1,0 +1,57 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    padding: 40px 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.weather-logo {
+    max-width: 180px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+h4 {
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #222;
+}
+
+.text-start h5 {
+    font-weight: 400;
+    margin-bottom: 14px;
+    color: #444;
+}
+
+.mybtn{
+    border-radius: 50px;
+    padding: 14px 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+form p a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+form p a:hover {
+    text-decoration: underline;
+}
