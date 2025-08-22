@@ -24,7 +24,8 @@ ext {
     postgresqlVersion = '42.7.7'
     lombokVersion = '1.18.38'
     flywayVersion = '11.10.5'
-    mapsStruct = '1.6.3'
+    mapstructVersion = '1.6.3'
+    logbackVersion = '1.5.18'
 }
 
 dependencies {
@@ -42,7 +43,7 @@ dependencies {
 
     implementation "org.postgresql:postgresql:${postgresqlVersion}"
 
-    implementation "org.mapstruct:mapstruct:${mapsStruct}"
+    implementation "org.mapstruct:mapstruct:${mapstructVersion}"
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
     implementation 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
 
@@ -51,10 +52,14 @@ dependencies {
 
     implementation 'org.mindrot:jbcrypt:0.4'
 
+    implementation "ch.qos.logback:logback-classic:${logbackVersion}"
+    implementation "ch.qos.logback:logback-core:${logbackVersion}"
+    implementation 'org.slf4j:slf4j-api:2.0.17'
+
     compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
 
     annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
-    annotationProcessor "org.mapstruct:mapstruct-processor:${mapsStruct}"
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
