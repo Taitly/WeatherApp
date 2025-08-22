@@ -13,7 +13,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Entity
 @Table(name = "sessions")
-public class Session {
+public class UserSession {
     @Id
     @Column(columnDefinition = "uuid")
     private UUID id;
