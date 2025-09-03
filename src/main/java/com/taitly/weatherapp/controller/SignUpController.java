@@ -49,7 +49,7 @@ public class SignUpController {
         }
 
         try {
-            User userToSave = userMapper.toUser(userRegistrationDto);
+            User userToSave = userMapper.toEntity(userRegistrationDto);
             userService.createUser(userToSave);
             log.info("User successfully registered with login: {}", userRegistrationDto.getLogin());
             return "redirect:/sign-in";
