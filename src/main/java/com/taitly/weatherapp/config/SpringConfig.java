@@ -29,7 +29,7 @@ import java.util.Properties;
 
 @Configuration
 @ComponentScan("com.taitly.weatherapp")
-@PropertySource("classpath:hibernate.properties")
+@PropertySource({"classpath:hibernate.properties", "classpath:application.properties"})
 @EnableTransactionManagement
 @EnableWebMvc
 @EnableScheduling
