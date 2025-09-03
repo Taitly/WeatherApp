@@ -1,3 +1,6 @@
+CREATE SCHEMA IF NOT EXISTS weather_app;
+SET search_path TO weather_app;
+
 CREATE TABLE IF NOT EXISTS users
 (
     id       SERIAL PRIMARY KEY,
