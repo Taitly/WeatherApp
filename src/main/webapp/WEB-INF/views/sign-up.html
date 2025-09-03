@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>WeatherNow – Sign Up</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- <link th:href="@{/resources/css/style.css}" rel="stylesheet"> -->
-    <link href="../../resources/css/style.css" rel="stylesheet">
+    <link th:href="@{/resources/css/style.css}" rel="stylesheet">
 </head>
 <body>
 
 <div class="container">
     <div class="text-center">
-        <img src="../../resources/images/weather-app-logo.png" alt="WeatherNow logo" class="weather-logo img-fluid mx-auto mb-4">
+        <img th:src="@{/resources/images/weather-app-logo.png}" alt="WeatherNow logo"
+             class="weather-logo img-fluid mx-auto mb-4">
 
         <h2 class="mb-3">Create your account</h2>
     </div>
@@ -21,24 +21,31 @@
         Please register by filling out the form below to start using WeatherNow.
     </p>
 
-    <form action="" class="mt-4 mx-auto" style="max-width: 400px;">
+    <form th:action="@{/sign-up}" th:method="post" th:object="${userRegistrationDto}" class="mt-4 mx-auto"
+          style="max-width: 400px;">
         <div class="mb-3">
             <label for="username" class="form-label">Username</label>
-            <input type="text" name="username"  class="form-control" id="username" placeholder="Enter username" required value=""/>
+            <input type="text" th:field="*{login}" id="username" class="form-control" placeholder="Enter username"/>
+            <div th:if="${#fields.hasErrors('login')}" th:errors="*{login}" class="text-danger"></div>
         </div>
         <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input type="password" name="password" id="password"  class="form-control" placeholder="Enter password" required value=""/>
+            <input type="password" th:field="*{password}" id="password" class="form-control"
+                   placeholder="Enter password"/>
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
         </div>
         <div class="mb-3">
             <label for="confirm_password" class="form-label">Repeat password</label>
-            <input type="password" name="confirm_password" id="confirm_password"  class="form-control" placeholder="Confirm password" required value=""/>
+            <input type="password" th:field="*{confirmPassword}" id="confirm_password" class="form-control"
+                   placeholder="Confirm password"/>
+            <div th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"
+                 class="text-danger"></div>
         </div>
 
         <button type="submit" class="btn btn-primary w-100 mb-3 mybtn">Sign Up</button>
 
         <p class="mt-2 text-center">
-            Already have an account? <a href="sign-in.html">Sign in here</a>
+            Already have an account? <a th:href="@{/sign-in}">Sign in here</a>
         </p>
     </form>
 </div>
