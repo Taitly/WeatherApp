@@ -37,8 +37,8 @@ public class UserService {
         return user;
     }
 
-    public Optional<User> findByLogin(String login) {
-        log.debug("Fetching user by login {}", login);
+    public Optional<User> getByLogin(String login) {
+        log.debug("Getting user by login {}", login);
         return userDao.getByLogin(login);
     }
 
