@@ -51,4 +51,21 @@ public class LocationDao {
             session.remove(location);
         }
     }
+
+    @Transactional(readOnly = true)
+    public Optional<Location> getByNameAndUser(String name, int userId) {
+        Session session = sessionFactory.getCurrentSession();
+        return Optional.ofNullable(
+                session.createQuery("SELECT l FROM Location l WHERE l.name = :name AND l.user.id = :userId", Location.class)
+                        .setParameter("name", name)
+                        .setParameter("userId", userId)
+                        .uniqueResult()
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Location> getById(Integer id) {
+        Session session = sessionFactory.getCurrentSession();
+        return Optional.ofNullable(session.find(Location.class, id));
+    }
 }
