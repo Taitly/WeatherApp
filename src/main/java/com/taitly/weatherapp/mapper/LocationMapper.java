@@ -11,6 +11,7 @@ public interface LocationMapper {
     @Mapping(target = "user", ignore = true)
     Location toEntity(LocationDto locationDto);
 
+    @Mapping(source = "id", target = "locationId")
     @Mapping(source = "latitude", target = "latitude")
     @Mapping(source = "longitude", target = "longitude")
     @Mapping(target = "country", ignore = true)
