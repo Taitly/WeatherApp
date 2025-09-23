@@ -1,12 +1,15 @@
 package com.taitly.weatherapp.dao;
 
 import com.taitly.weatherapp.model.Location;
+import com.taitly.weatherapp.model.User;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,16 +36,6 @@ public class LocationDao {
                 .getResultList();
     }
 
-    @Transactional(readOnly = true)
-    public Optional<Location> getByName(String name) {
-        Session session = sessionFactory.getCurrentSession();
-        return Optional.ofNullable(
-                session.createQuery("SELECT l FROM Location l WHERE l.name = :name", Location.class)
-                        .setParameter("name", name)
-                        .uniqueResult()
-        );
-    }
-
     @Transactional
     public void deleteById(int locationId) {
         Session session = sessionFactory.getCurrentSession();
@@ -53,12 +46,13 @@ public class LocationDao {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Location> getByNameAndUser(String name, int userId) {
+    public Optional<Location> getByCoordinatesAndUser(BigDecimal latitude, BigDecimal longitude, User user) {
         Session session = sessionFactory.getCurrentSession();
         return Optional.ofNullable(
-                session.createQuery("SELECT l FROM Location l WHERE l.name = :name AND l.user.id = :userId", Location.class)
-                        .setParameter("name", name)
-                        .setParameter("userId", userId)
+                session.createQuery("SELECT l FROM Location l WHERE l.user = :user AND l.latitude = :latitude AND l.longitude = :longitude", Location.class)
+                        .setParameter("latitude", latitude)
+                        .setParameter("longitude", longitude)
+                        .setParameter("user", user)
                         .uniqueResult()
         );
     }
@@ -67,5 +61,16 @@ public class LocationDao {
     public Optional<Location> getById(Integer id) {
         Session session = sessionFactory.getCurrentSession();
         return Optional.ofNullable(session.find(Location.class, id));
+    }
+
+    @Transactional(readOnly = true)
+    public Long count(User user, BigDecimal latitude, BigDecimal longitude) {
+        Session session = sessionFactory.getCurrentSession();
+        Query<Long> query = session.createQuery("SELECT COUNT(l) FROM Location l WHERE l.user = :user AND l.latitude = :latitude AND l.longitude = :longitude", Long.class);
+        query.setParameter("user", user);
+        query.setParameter("latitude", latitude);
+        query.setParameter("longitude", longitude);
+
+        return query.uniqueResult();
     }
 }
