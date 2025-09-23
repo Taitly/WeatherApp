@@ -1,14 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>WeatherNow – Homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow – Search results</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- <link th:href="@{/resources/css/style.css}" rel="stylesheet"> -->
-    <link href="../../resources/css/style.css" rel="stylesheet">
+    <link th:href="@{/resources/css/style.css}" rel="stylesheet">
 </head>
 <body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/index}">
+            <img th:src="@{/resources/images/weather-app-logo.png}" alt="Logo" height="40"
+                 class="me-2">
+            WeatherNow
+        </a>
+        <div class="navbar-nav ms-auto d-flex align-items-center">
+            <span class="navbar-text me-3" th:text="${user.login}">Username</span>
+            <form th:action="@{/sign-out}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-warning btn-sm"
+                        onclick="this.disabled=true; this.form.submit();">Sign out
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
 
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form th:action="@{/search}" method="GET" class="input-group location-search-input-group me-3">
+                <input class="form-control" type="text" name="query" placeholder="Enter the location name"
+                       th:value="${query}" required>
+                <button class="btn btn-outline-secondary btn-sm clear-input-button" type="button"
+                        th:data-home-url="@{/index}"
+                        onclick="this.previousElementSibling.value=''; window.location.href=this.dataset.homeUrl">
+                    &times;
+                </button>
+                <button class="btn btn-outline-secondary" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-4" th:if="${#lists.isEmpty(locationDtos)}">
+        <div class="col-12 text-center">
+            <div class="alert alert-warning">
+                <h4>No cities found</h4>
+                <p>Try searching with different terms or check your spelling.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4" th:unless="${#lists.isEmpty(locationDtos)}">
+
+        <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        </div>
+
+        <div class="col-12">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                <div class="col" th:each="locationDto : ${locationDtos}">
+                    <div class="card h-100 location-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0" th:text="${locationDto.name}">Location</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <p class="mb-1"><strong>Latitude:</strong> <span
+                                            th:text="${locationDto.latitude}"></span></p>
+                                    <p class="mb-1"><strong>Longitude:</strong> <span
+                                            th:text="${locationDto.longitude}"></span></p>
+                                    <p class="mb-1"><strong>Country:</strong> <span
+                                            th:text="${locationDto.country}"></span></p>
+                                    <p class="mb-1"><strong>State:</strong> <span th:text="${locationDto.state}"></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex gap-2">
+                                <form th:action="@{/search}" method="post" class="mt-auto">
+                                    <input type="hidden" name="_method" value="DELETE"/>
+                                    <input type="hidden" name="locationId" th:value="${locationDto.locationId}"/>
+                                    <input type="hidden" name="query" th:value="${query}">
+                                    <button th:if="${locationDto.isAddedToDatabase()}" type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="this.disabled=true; this.form.submit();"
+                                            title="Remove this location">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2">
+                                            <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                            <line x1="10" y1="11" x2="10" y2="17"/>
+                                            <line x1="14" y1="11" x2="14" y2="17"/>
+                                        </svg>
+                                        Remove
+                                    </button>
+                                </form>
+                                <form th:action="@{/search}" method="post" class="mt-auto">
+                                    <input type="hidden" name="_method" value="POST"/>
+                                    <input type="hidden" name="name" th:value="${locationDto.name}">
+                                    <input type="hidden" name="latitude" th:value="${locationDto.latitude}">
+                                    <input type="hidden" name="longitude" th:value="${locationDto.longitude}">
+                                    <input type="hidden" name="query" th:value="${query}">
+                                    <button th:if="${!locationDto.isAddedToDatabase()}" type="submit"
+                                            class="btn btn-outline-primary btn-sm add-btn"
+                                            onclick="this.disabled=true; this.form.submit();"
+                                            title="Add new location">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"/>
+                                            <line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                        Add
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
