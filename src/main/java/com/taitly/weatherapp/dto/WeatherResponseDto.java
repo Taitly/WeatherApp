@@ -12,6 +12,8 @@ import java.util.List;
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class WeatherResponseDto {
+    private Integer locationId;
+
     @JsonProperty("coord")
     private Coordination coordination;
 
@@ -65,7 +67,6 @@ public class WeatherResponseDto {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Wind {
         private double speed;
-        private int deg;
     }
 
     @Getter
