@@ -1,10 +1,11 @@
 package com.taitly.weatherapp.exception;
 
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.nio.file.AccessDeniedException;
 
@@ -13,46 +14,72 @@ import java.nio.file.AccessDeniedException;
 @Slf4j
 public class GlobalExceptionHandler {
     @ExceptionHandler(UserAlreadyExistsException.class)
-    public ResponseEntity<String> handleUserAlreadyExists(UserAlreadyExistsException ex) {
+    public ModelAndView handleUserAlreadyExists(UserAlreadyExistsException ex, HttpServletResponse response) {
         log.warn("UserAlreadyExistsException: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+        response.setStatus(HttpStatus.CONFLICT.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        return modelAndView;
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex) {
+    public ModelAndView handleUserNotFound(UserNotFoundException ex, HttpServletResponse response) {
         log.warn("User not found: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+        response.setStatus(HttpStatus.NOT_FOUND.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        return modelAndView;
     }
 
     @ExceptionHandler(LocationNotFoundException.class)
-    public ResponseEntity<String> handleLocationNotFound(LocationNotFoundException ex) {
+    public ModelAndView handleLocationNotFound(LocationNotFoundException ex, HttpServletResponse response) {
         log.warn("Location not found: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+        response.setStatus(HttpStatus.NOT_FOUND.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        return modelAndView;
     }
 
     @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<String> handleAuthenticationException(AuthenticationException ex) {
+    public ModelAndView handleAuthenticationException(AuthenticationException ex, HttpServletResponse response) {
         log.warn("Authentication failed: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Authentication error: " + ex.getMessage());
+        response.setStatus(HttpStatus.UNAUTHORIZED.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Authentication error: " + ex.getMessage());
+        return modelAndView;
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<String> handleAccessDeniedException(AccessDeniedException ex) {
+    public ModelAndView handleAccessDeniedException(AccessDeniedException ex, HttpServletResponse response) {
         log.warn("Access denied: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied: " + ex.getMessage());
+        response.setStatus(HttpStatus.FORBIDDEN.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Access denied: " + ex.getMessage());
+        return modelAndView;
     }
 
     @ExceptionHandler(WeatherApiException.class)
-    public ResponseEntity<String> handleWeatherApiException(WeatherApiException ex) {
+    public ModelAndView handleWeatherApiException(WeatherApiException ex, HttpServletResponse response) {
         log.error("Weather API error: {}", ex.getMessage(), ex);
-        return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
-                .body("Weather service error: " + ex.getMessage());
+        response.setStatus(HttpStatus.BAD_GATEWAY.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Weather service error: " + ex.getMessage());
+        return modelAndView;
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<String> handleGeneralException(Exception ex) {
+    public ModelAndView handleGeneralException(Exception ex) {
         log.error("Unexpected error occurred: ", ex);
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Internal server error. Please try again later.");
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Internal server error. Please try again later.");
+
+        return modelAndView;
     }
 }
