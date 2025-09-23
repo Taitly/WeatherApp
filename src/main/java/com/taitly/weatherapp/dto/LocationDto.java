@@ -11,6 +11,8 @@ import java.math.BigDecimal;
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class LocationDto {
+    private Integer locationId;
+
     private String name;
 
     @JsonProperty("lat")
@@ -22,4 +24,6 @@ public class LocationDto {
     private String country;
 
     private String state;
+
+    private boolean isAddedToDatabase;
 }
