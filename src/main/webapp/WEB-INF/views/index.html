@@ -1,14 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Home</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- <link th:href="@{/resources/css/style.css}" rel="stylesheet"> -->
-    <link href="../../resources/css/style.css" rel="stylesheet">
+    <link th:href="@{/resources/css/style.css}" rel="stylesheet">
 </head>
 <body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/index}">
+            <img th:src="@{/resources/images/weather-app-logo.png}" alt="Logo" height="40"
+                 class="me-2">
+            WeatherNow
+        </a>
+        <div class="navbar-nav ms-auto d-flex align-items-center">
+            <span class="navbar-text me-3" th:text="${user.login}">Username</span>
+            <form th:action="@{/sign-out}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-warning btn-sm"
+                        onclick="this.disabled=true; this.form.submit();">Sign out
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
 
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form th:action="@{/search}" method="get" class="input-group mb-4" id="searchForm">
+                <input type="text" name="query" class="form-control" placeholder="Enter the location name" required/>
+                <button type="submit" class="btn btn-outline-secondary" id="searchBtn">
+                    <span class="btn-text">Search</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-4" th:if="${#lists.isEmpty(weatherResponseDtos)}">
+        <div class="col-12 text-center">
+            <div class="alert alert-info">
+                <h4>No weather locations yet</h4>
+                <p>Search for a city above to add your first weather location</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4" th:unless="${#lists.isEmpty(weatherResponseDtos)}">
+        <div class="col-12">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                <div class="col" th:each="weatherResponseDto : ${weatherResponseDtos}">
+                    <div class="card h-100 weather-card">
+                        <img th:src="'https://openweathermap.org/img/wn/' + ${weatherResponseDto.weather[0].icon} + '@4x.png'"
+                             alt="Weather icon" class="card-img-top">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0"
+                                th:text="${weatherResponseDto.name} + ', ' + ${weatherResponseDto.sys.country}">
+                                Location</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <p class="mb-0"><strong>Temperature:</strong> <span
+                                            th:text="${weatherResponseDto.weatherInfo.temp}">--</span> °C</p>
+                                    <p class="mb-0"><strong>Feels like:</strong> <span
+                                            th:text="${weatherResponseDto.weatherInfo.feels_like}">--</span> °C</p>
+                                    <p class="mb-0"><strong>Humidity:</strong> <span
+                                            th:text="${weatherResponseDto.weatherInfo.humidity}">--</span> %</p>
+                                    <p class="mb-0"><strong>Pressure:</strong> <span
+                                            th:text="${weatherResponseDto.weatherInfo.pressure}">--</span> hPa</p>
+                                    <p class="mb-0"><strong>Wind:</strong> <span
+                                            th:text="${weatherResponseDto.wind.speed}">--</span> m/s</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <form th:action="@{/index}" method="post" class="mt-auto">
+                                <input type="hidden" name="_method" value="DELETE"/>
+                                <input type="hidden" name="locationId" th:value="${weatherResponseDto.locationId}"/>
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="this.disabled=true; this.form.submit();"
+                                        title="Remove this location">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="2">
+                                        <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                        <line x1="10" y1="11" x2="10" y2="17"/>
+                                        <line x1="14" y1="11" x2="14" y2="17"/>
+                                    </svg>
+                                    Remove
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
