@@ -51,12 +51,13 @@ public class UserSessionService {
     @Transactional(readOnly = true)
     public Optional<UserSession> getSessionById(String sessionId) {
         log.debug("Getting session by id: {}", sessionId);
-        Optional<UserSession> userSessionOptional = userSessionDao.getById(sessionId);
+        UUID uuid = UUID.fromString(sessionId);
+        Optional<UserSession> userSessionOptional = userSessionDao.getById(uuid);
         if (userSessionOptional.isPresent()) {
             UserSession session = userSessionOptional.get();
             if (LocalDateTime.now().isAfter(session.getExpiresAt())) {
                 log.info("Session {} expired. Deleting...", sessionId);
-                userSessionDao.delete(sessionId);
+                userSessionDao.delete(uuid);
                 return Optional.empty();
             }
             return userSessionOptional;
@@ -68,7 +69,8 @@ public class UserSessionService {
     @Transactional
     public void deleteSession(String sessionId) {
         log.info("Deleting session with id: {}", sessionId);
-        userSessionDao.delete(sessionId);
+        UUID uuid = UUID.fromString(sessionId);
+        userSessionDao.delete(uuid);
     }
 
     @Transactional
