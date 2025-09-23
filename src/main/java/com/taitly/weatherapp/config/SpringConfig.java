@@ -1,6 +1,10 @@
 package com.taitly.weatherapp.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.taitly.weatherapp.controller.interceptor.AuthenticationInterceptor;
+import com.taitly.weatherapp.controller.interceptor.SearchPageInterceptor;
+import com.taitly.weatherapp.service.CookieService;
+import com.taitly.weatherapp.service.UserSessionService;
 import org.flywaydb.core.Flyway;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -15,10 +19,7 @@ import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.ViewResolverRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.config.annotation.*;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
@@ -138,5 +139,29 @@ public class SpringConfig implements WebMvcConfigurer {
     @Bean
     public ObjectMapper objectMapper() {
         return new ObjectMapper();
+    }
+
+    @Bean
+    public AuthenticationInterceptor authenticationInterceptor(CookieService cookieService, UserSessionService userSessionService) {
+        return new AuthenticationInterceptor(cookieService, userSessionService);
+    }
+
+    @Bean
+    public SearchPageInterceptor searchPageInterceptor() {
+        return new SearchPageInterceptor();
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        AuthenticationInterceptor authenticationInterceptor = applicationContext.getBean(AuthenticationInterceptor.class);
+        SearchPageInterceptor searchPageInterceptor = applicationContext.getBean(SearchPageInterceptor.class);
+
+        registry.addInterceptor(authenticationInterceptor)
+                .excludePathPatterns("/resources/**", "/sign-in", "/sign-up", "/sign-out");
+
+
+        registry.addInterceptor(searchPageInterceptor)
+                .addPathPatterns("/search")
+                .excludePathPatterns("/resources/**", "/index/**", "/sign-in", "/sign-up", "/sign-out");
     }
 }
