@@ -1,54 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherNow – Sign Up</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link th:href="@{/resources/css/style.css}" rel="stylesheet">
 </head>
 <body>
 
-<div class="container">
-    <div class="text-center">
-        <img th:src="@{/resources/images/weather-app-logo.png}" alt="WeatherNow logo"
-             class="weather-logo img-fluid mx-auto mb-4">
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card">
+                <div class="card-header text-center">
+                    <img th:src="@{/resources/images/weather-app-logo.png}" alt="WeatherNow logo"
+                         class="weather-logo img-fluid mb-4">
+                    <h4 class="mb-4">Welcome to WeatherNow!</h4>
+                    <h5 class="mb-4">Get instant weather updates for your location.</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/sign-up}" method="post" th:object="${userRegistrationDto}">
 
-        <h2 class="mb-3">Create your account</h2>
+                        <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+                            <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" th:field="*{login}"
+                                   placeholder="Enter username" required>
+                            <div th:if="${#fields.hasErrors('login')}" th:errors="*{login}" class="text-danger"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" th:field="*{password}"
+                                   placeholder="Enter password" required>
+                            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}"
+                                 class="text-danger"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword"
+                                   th:field="*{confirmPassword}" placeholder="Confirm password" required>
+                            <div th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"
+                                 class="text-danger"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a th:href="@{/sign-in}">Sign in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <p class="text-muted mx-auto" style="max-width: 400px;">
-        Please register by filling out the form below to start using WeatherNow.
-    </p>
-
-    <form th:action="@{/sign-up}" th:method="post" th:object="${userRegistrationDto}" class="mt-4 mx-auto"
-          style="max-width: 400px;">
-        <div class="mb-3">
-            <label for="username" class="form-label">Username</label>
-            <input type="text" th:field="*{login}" id="username" class="form-control" placeholder="Enter username"/>
-            <div th:if="${#fields.hasErrors('login')}" th:errors="*{login}" class="text-danger"></div>
-        </div>
-        <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" th:field="*{password}" id="password" class="form-control"
-                   placeholder="Enter password"/>
-            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
-        </div>
-        <div class="mb-3">
-            <label for="confirm_password" class="form-label">Repeat password</label>
-            <input type="password" th:field="*{confirmPassword}" id="confirm_password" class="form-control"
-                   placeholder="Confirm password"/>
-            <div th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"
-                 class="text-danger"></div>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100 mb-3 mybtn">Sign Up</button>
-
-        <p class="mt-2 text-center">
-            Already have an account? <a th:href="@{/sign-in}">Sign in here</a>
-        </p>
-    </form>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
