@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 @Slf4j
@@ -30,7 +31,7 @@ public class UserSessionDao {
     }
 
     @Transactional
-    public void delete(String sessionId) {
+    public void delete(UUID sessionId) {
         log.debug("Deleting user session with ID: {}", sessionId);
         Session session = sessionFactory.getCurrentSession();
         UserSession userSession = session.find(UserSession.class, sessionId);
@@ -53,7 +54,7 @@ public class UserSessionDao {
     }
 
     @Transactional(readOnly = true)
-    public Optional<UserSession> getById(String sessionId) {
+    public Optional<UserSession> getById(UUID sessionId) {
         log.debug("Getting user session by ID: {}", sessionId);
         Session session = sessionFactory.getCurrentSession();
         Optional<UserSession> userSession = Optional.ofNullable(
