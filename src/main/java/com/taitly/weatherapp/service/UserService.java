@@ -37,11 +37,6 @@ public class UserService {
         return user;
     }
 
-    public Optional<User> getByLogin(String login) {
-        log.debug("Getting user by login {}", login);
-        return userDao.getByLogin(login);
-    }
-
     public Optional<User> authenticate(String login, String password) {
         log.info("Authentication attempt for login {}", login);
         Optional<User> userOpt = userDao.getByLogin(login);
