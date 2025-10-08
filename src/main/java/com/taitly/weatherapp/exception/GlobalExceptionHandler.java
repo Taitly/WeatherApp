@@ -73,6 +73,36 @@ public class GlobalExceptionHandler {
         return modelAndView;
     }
 
+    @ExceptionHandler(WeatherApiClientException.class)
+    public ModelAndView handleWeatherApiClientException(WeatherApiClientException ex, HttpServletResponse response) {
+        log.error("Weather API error: {}", ex.getMessage(), ex);
+        response.setStatus(HttpStatus.BAD_REQUEST.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Client error from Weather API: " + ex.getMessage());
+        return modelAndView;
+    }
+
+    @ExceptionHandler(WeatherApiServerException.class)
+    public ModelAndView handleWeatherApiServerException(WeatherApiServerException ex, HttpServletResponse response) {
+        log.error("Weather API error: {}", ex.getMessage(), ex);
+        response.setStatus(HttpStatus.BAD_GATEWAY.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Server error from Weather API: " + ex.getMessage());
+        return modelAndView;
+    }
+
+    @ExceptionHandler(InvalidSessionIdFormatException.class)
+    public ModelAndView handleInvalidSessionIdFormatException(InvalidSessionIdFormatException ex, HttpServletResponse response) {
+        log.error("Invalid session ID format error: {}", ex.getMessage(), ex);
+        response.setStatus(HttpStatus.BAD_REQUEST.value());
+
+        ModelAndView modelAndView = new ModelAndView("error");
+        modelAndView.addObject("errorMessage", "Invalid session ID: " + ex.getMessage());
+        return modelAndView;
+    }
+
     @ExceptionHandler(Exception.class)
     public ModelAndView handleGeneralException(Exception ex) {
         log.error("Unexpected error occurred: ", ex);
