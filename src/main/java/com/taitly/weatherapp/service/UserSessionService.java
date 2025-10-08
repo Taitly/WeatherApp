@@ -2,6 +2,7 @@ package com.taitly.weatherapp.service;
 
 import com.taitly.weatherapp.dao.UserDao;
 import com.taitly.weatherapp.dao.UserSessionDao;
+import com.taitly.weatherapp.exception.InvalidSessionIdFormatException;
 import com.taitly.weatherapp.exception.UserNotFoundException;
 import com.taitly.weatherapp.model.User;
 import com.taitly.weatherapp.model.UserSession;
@@ -43,7 +44,7 @@ public class UserSessionService {
         userSession.setExpiresAt(expiresAt);
 
         userSessionDao.create(userSession);
-        log.info("Session for user {} successfully saved", user);
+        log.info("Session for user {} successfully saved", user.getLogin());
 
         return uuid;
     }
@@ -69,7 +70,13 @@ public class UserSessionService {
     @Transactional
     public void deleteSession(String sessionId) {
         log.info("Deleting session with id: {}", sessionId);
-        UUID uuid = UUID.fromString(sessionId);
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(sessionId);
+        } catch (IllegalArgumentException | NullPointerException ex) {
+            log.warn("Invalid UUID format: {}", sessionId);
+            throw new InvalidSessionIdFormatException("Invalid session ID format: " + sessionId, ex);
+        }
         userSessionDao.delete(uuid);
     }
 
