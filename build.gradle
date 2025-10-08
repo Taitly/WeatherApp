@@ -16,8 +16,8 @@ repositories {
 }
 
 ext {
-    junitVersion = '5.11.0'
-    springVersion = '6.2.9'
+    springVersion = '6.2.11'
+    junitVersion = '5.13.4'
     hibernateVersion = '7.0.0.Final'
     thymeleafVersion = '3.1.3.RELEASE'
     jaxbVersion = '4.0.5'
@@ -26,9 +26,13 @@ ext {
     flywayVersion = '11.10.5'
     mapstructVersion = '1.6.3'
     logbackVersion = '1.5.18'
+    h2databaseVersion = '2.3.232'
+    mockitoVersion = '5.12.0'
 }
 
 dependencies {
+    implementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
+
     implementation "org.springframework:spring-core:${springVersion}"
     implementation "org.springframework:spring-context:${springVersion}"
     implementation "org.springframework:spring-web:${springVersion}"
@@ -42,13 +46,12 @@ dependencies {
     implementation "org.thymeleaf:thymeleaf-spring6:${thymeleafVersion}"
 
     implementation "org.postgresql:postgresql:${postgresqlVersion}"
+    implementation "org.flywaydb:flyway-core:${flywayVersion}"
+    runtimeOnly "org.flywaydb:flyway-database-postgresql:${flywayVersion}"
 
     implementation "org.mapstruct:mapstruct:${mapstructVersion}"
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
     implementation 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
-
-    implementation "org.flywaydb:flyway-core:${flywayVersion}"
-    runtimeOnly 'org.flywaydb:flyway-database-postgresql:11.11.1'
 
     implementation 'org.mindrot:jbcrypt:0.4'
 
@@ -56,13 +59,17 @@ dependencies {
     implementation "ch.qos.logback:logback-core:${logbackVersion}"
     implementation 'org.slf4j:slf4j-api:2.0.17'
 
-    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
-
     annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
 
-    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+    testImplementation "org.springframework:spring-test:${springVersion}"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "org.mockito:mockito-junit-jupiter:${mockitoVersion}"
+    testImplementation "com.h2database:h2:${h2databaseVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.13.4"
+    testImplementation 'org.glassfish:jakarta.el:5.0.0-M1'
 }
 
 tasks.withType(JavaCompile) {
@@ -71,4 +78,11 @@ tasks.withType(JavaCompile) {
 
 test {
     useJUnitPlatform()
+    jvmArgs '-Dspring.profiles.active=application-test', '-ea'
+    testLogging {
+        events "passed", "skipped", "failed"
+        afterTest { descriptor, result ->
+            println "Test ${descriptor.displayName} ${result.resultType}"
+        }
+    }
 }
