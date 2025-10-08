@@ -1,10 +1,15 @@
 package com.taitly.weatherapp.controller;
 
 import com.taitly.weatherapp.dto.UserRegistrationDto;
+import com.taitly.weatherapp.exception.AuthenticationException;
 import com.taitly.weatherapp.exception.UserAlreadyExistsException;
 import com.taitly.weatherapp.mapper.UserMapper;
 import com.taitly.weatherapp.model.User;
+import com.taitly.weatherapp.service.CookieService;
 import com.taitly.weatherapp.service.UserService;
+import com.taitly.weatherapp.service.UserSessionService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,17 +21,23 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.UUID;
+
 @Controller
 @RequestMapping("/sign-up")
 @Slf4j
 public class SignUpController {
     private final UserService userService;
     private final UserMapper userMapper;
+    private final UserSessionService userSessionService;
+    private final CookieService cookieService;
 
     @Autowired
-    public SignUpController(UserService userService, UserMapper userMapper) {
+    public SignUpController(UserService userService, UserMapper userMapper, UserSessionService userSessionService, CookieService cookieService) {
         this.userService = userService;
         this.userMapper = userMapper;
+        this.userSessionService = userSessionService;
+        this.cookieService = cookieService;
     }
 
     @GetMapping
@@ -39,6 +50,7 @@ public class SignUpController {
     @PostMapping
     public String doPost(@ModelAttribute("userRegistrationDto") @Valid UserRegistrationDto userRegistrationDto,
                          BindingResult bindingResult,
+                         HttpServletResponse response,
                          Model model) {
         log.info("POST /sign-up - Registration attempt for login: {}", userRegistrationDto.getLogin());
 
@@ -51,11 +63,25 @@ public class SignUpController {
         try {
             User userToSave = userMapper.toEntity(userRegistrationDto);
             userService.createUser(userToSave);
-            log.info("User successfully registered with login: {}", userRegistrationDto.getLogin());
-            return "redirect:/sign-in";
-        } catch (UserAlreadyExistsException ex) {
+            log.info("User successfully registered with login: {}", userToSave.getLogin());
+
+            log.info("Authenticating user with login: {}", userToSave.getLogin());
+            User authenticatedUser = userService.authenticate(userToSave.getLogin(), userToSave.getPassword())
+                    .orElseThrow();
+            UUID uuid = userSessionService.createSession(authenticatedUser);
+            Cookie cookie = cookieService.createCookie(uuid);
+            cookieService.addCookie(response, cookie);
+            log.info("User {} authenticated successfully", authenticatedUser.getLogin());
+
+            return "redirect:/index";
+        } catch (UserAlreadyExistsException e) {
             log.warn("Registration failed - user already exists: {}", userRegistrationDto.getLogin());
-            bindingResult.rejectValue("login", "error.user", ex.getMessage());
+            bindingResult.rejectValue("login", "error.user", e.getMessage());
+            model.addAttribute("userRegistrationDto", userRegistrationDto);
+            return "sign-up";
+        } catch (AuthenticationException e) {
+            log.warn("Authentication failed for user {}: {}", userRegistrationDto.getLogin(), e.getMessage());
+            bindingResult.reject("authenticationError", e.getMessage());
             model.addAttribute("userRegistrationDto", userRegistrationDto);
             return "sign-up";
         }
