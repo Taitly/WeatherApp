@@ -34,12 +34,13 @@ public class UserSessionDao {
     public void delete(UUID sessionId) {
         log.debug("Deleting user session with ID: {}", sessionId);
         Session session = sessionFactory.getCurrentSession();
-        UserSession userSession = session.find(UserSession.class, sessionId);
-        if (userSession != null) {
-            session.remove(userSession);
-            log.info("User session deleted with ID: {}", sessionId);
-        } else {
+        int deletedCount = session.createMutationQuery("DELETE FROM UserSession us WHERE us.id = :id")
+                .setParameter("id", sessionId)
+                .executeUpdate();
+        if (deletedCount == 0) {
             log.warn("Attempted to delete non-existing user session with ID: {}", sessionId);
+        } else {
+            log.info("User session deleted with ID: {}", sessionId);
         }
     }
 
