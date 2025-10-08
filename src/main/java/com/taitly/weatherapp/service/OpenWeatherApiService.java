@@ -5,7 +5,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.taitly.weatherapp.dto.LocationDto;
 import com.taitly.weatherapp.dto.WeatherResponseDto;
+import com.taitly.weatherapp.exception.WeatherApiClientException;
 import com.taitly.weatherapp.exception.WeatherApiException;
+import com.taitly.weatherapp.exception.WeatherApiServerException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -94,10 +96,19 @@ public class OpenWeatherApiService {
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() != 200) {
-            log.error("Weather API error. Response code: {}, body: {}", response.statusCode(), response.body());
-            throw new WeatherApiException("API call failed with status: " + response.statusCode());
+
+        int statusCode = response.statusCode();
+        if (statusCode >= 400 && statusCode < 500) {
+            log.error("Client error from Weather API. Status: {}, Body: {}", statusCode, response.body());
+            throw new WeatherApiClientException("Client error from API with status: " + statusCode);
+        } else if (statusCode >= 500 && statusCode < 600) {
+            log.error("Server error from Weather API. Status: {}, Body: {}", statusCode, response.body());
+            throw new WeatherApiServerException("Server error from API with status: " + statusCode);
+        } else if (statusCode != 200) {
+            log.error("Unexpected error from Weather API. Status: {}, Body: {}", statusCode, response.body());
+            throw new WeatherApiException("API call failed with status: " + statusCode);
         }
+
         return response.body();
     }
 
