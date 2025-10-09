@@ -163,39 +163,68 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 **Database setup**
 
 1. Open the Database tool window: **View → Tool Windows → Database**  
+
 ![Database tool window](docs/images/intellij-database-tool-window.png)
+
 2. Click the + (New) button  
+
 ![New datasource button](docs/images/intellij-new-datasource-button.png)
+
 3. Choose **PostgreSQL**  
+
 ![Select PostgreSQL](docs/images/intellij-select-postgresql.png)
-4. Enter the database name in the **Name** field (e.g., weather_app_db)  
+
+4. Enter the database name in the **Name** field (e.g., weather_app_db) 
+
 ![Enter database name](docs/images/intellij-enter-db-name.png)
+
 5. Enter the username and password for PostgreSQL  
+
 ![Enter credentials](docs/images/intellij-enter-credentials.png)
+
 6. Download missing driver files if needed  
+
 ![Download driver](docs/images/intellij-download-driver.png)
+
 7. Click **Test Connection**  
+
 ![Click test connection](docs/images/intellij-click-test-connection.png)
+
 8. A successful connection message should be displayed  
+
 ![Connection success](docs/images/intellij-connection-success.png)
+
 9. Then click **Apply** and **OK**  
+
 ![Click apply and OK](docs/images/intellij-click-apply-ok.png)
 
 **Tomcat Server setup**
 
 1. Open the **Run/Debug Configurations** menu in IntelliJ IDEA  
+
 ![Run/Debug Configurations](docs/images/intellij-run-debug-configurations.png)
+
 2. Click the **+** button and select **Tomcat Server -> Local**  
+
 ![New Tomcat configuration](docs/images/intellij-new-tomcat-config.png)
+
 3. Specify your Tomcat installation directory as the application server  
+
 ![Tomcat installation directory](docs/images/intellij-tomcat-install-dir.png)
+
 4. Add a deployment artifact:  
+
 ![Deployment artifact setup](docs/images/intellij-deployment-artifact1.png)
+
    - Select **"WeatherApp:war exploded"** (or create an exploded WAR artifact if it's not present)  
+
 ![Deployment artifact setup](docs/images/intellij-deployment-artifact2.png)
+
    - Remove any preset entry in the **Application context** field to use the root context or specify your desired context path, e.g. `/WeatherApp`  
+
 ![Deployment artifact setup](docs/images/intellij-deployment-artifact3.png)
 5. In the **VM options** field, add the necessary environment variables as JVM arguments, for example:  
+
 ![VM options](docs/images/intellij-vm-options.png)
 
 ```
@@ -206,6 +235,7 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 ```
 
 6. Apply and save the configuration, then run or debug the Tomcat server directly from IntelliJ IDEA  
+
 ![Apply and run configuration](docs/images/intellij-apply-run-config.png)
 
 ---
@@ -216,19 +246,25 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 
 - Location search field  
 - List of added locations with current temperature and delete buttons  
+
 ![Home page](docs/images/index-page.png)
 
 ### Authentication pages
 
 - Login page with authentication form  
+
 ![Login page](docs/images/sign-in-page.png)
+
 - Registration page with validation and error handling  
+
 ![Registration page](docs/images/sign-up-page.png)
+
 - Redirect from main page to login page if user is not logged in  
 
 ### Error page
 
 - User-friendly error page with a clear message and a button to return home  
+
 ![Error page](docs/images/error-page.png)
 
 ### Search results
@@ -236,6 +272,7 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 - Displays search results for location queries  
 - Allows adding/removing locations from saved list directly on the results page  
 - Includes a search input for quick new queries without leaving the page  
+
 ![Search page](docs/images/search-results-page.png)
 
 ---
