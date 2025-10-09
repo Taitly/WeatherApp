@@ -41,8 +41,8 @@ The main page displays a list of added locations with the current temperature fo
 ### Backend
 ![Spring MVC](https://img.shields.io/badge/Spring%20MVC-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
-![MapStruct](https://img.shields.io/badge/MapStruct-0B4688?style=for-the-badge&logo=apache-maven&logoColor=white)
-![BCrypt](https://img.shields.io/badge/BCrypt-0052CC?style=for-the-badge&logo=hashnode&logoColor=white)
+![MapStruct](https://img.shields.io/badge/MapStruct-0B4688?style=for-the-badge)
+![BCrypt](https://img.shields.io/badge/BCrypt-0052CC?style=for-the-badge)
 
 ### Database
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -57,11 +57,11 @@ The main page displays a list of added locations with the current temperature fo
 
 ### Testing
 ![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
-![Mockito](https://img.shields.io/badge/Mockito-000000?style=for-the-badge&logo=mockito&logoColor=white)
+![Mockito](https://img.shields.io/badge/Mockito-000000?style=for-the-badge)
 
 ### Logging
-![Logback](https://img.shields.io/badge/Logback-282C34?style=for-the-badge&logo=logstash&logoColor=white)
-![SLF4J](https://img.shields.io/badge/SLF4J-6B6B6B?style=for-the-badge&logo=slack&logoColor=white)
+![Logback](https://img.shields.io/badge/Logback-282C34?style=for-the-badge)
+![SLF4J](https://img.shields.io/badge/SLF4J-6B6B6B?style=for-the-badge)
 
 ---
 
