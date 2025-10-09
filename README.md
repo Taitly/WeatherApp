@@ -35,7 +35,6 @@ The main page displays a list of added locations with the current temperature fo
 ## 🛠 Technologies used
 
 ### Language & Build
-### Language & Build
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
 ![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
 
@@ -223,6 +222,7 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
    - Remove any preset entry in the **Application context** field to use the root context or specify your desired context path, e.g. `/WeatherApp`  
 
 ![Deployment artifact setup](docs/images/intellij-deployment-artifact3.png)
+
 5. In the **VM options** field, add the necessary environment variables as JVM arguments, for example:  
 
 ![VM options](docs/images/intellij-vm-options.png)
@@ -261,19 +261,19 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 
 - Redirect from main page to login page if user is not logged in  
 
+### Search results
+
+- Displays search results for location queries
+- Allows adding/removing locations from saved list directly on the results page
+- Includes a search input for quick new queries without leaving the page
+
+![Search page](docs/images/search-results-page.png)
+
 ### Error page
 
 - User-friendly error page with a clear message and a button to return home  
 
 ![Error page](docs/images/error-page.png)
-
-### Search results
-
-- Displays search results for location queries  
-- Allows adding/removing locations from saved list directly on the results page  
-- Includes a search input for quick new queries without leaving the page  
-
-![Search page](docs/images/search-results-page.png)
 
 ---
 
