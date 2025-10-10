@@ -8,11 +8,11 @@
     <link th:href="@{/resources/css/style.css}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/index}">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/index}">
             <img th:src="@{/resources/images/weather-app-logo.png}" alt="Logo" height="40"
-                 class="d-inline-block align-text-top">
+                 class="me-2">
             WeatherNow
         </a>
     </div>
@@ -30,12 +30,17 @@
                         <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 4rem;"></i>
                     </div>
                     <h4 class="card-title text-danger mb-3" th:text="${errorMessage}">Error Message</h4>
-                    <p class="card-text">
-                        We encountered an unexpected error while processing your request.
-                        Please try again later or contact support if the problem persists.
-                    </p>
+                    <div th:switch="${status}">
+                        <p th:case="404">Page not found. Please check the URL or return home.</p>
+                        <p th:case="401">Unauthorized. Please login to access this page.</p>
+                        <p th:case="403">Access denied. You do not have permission to view this resource.</p>
+                        <p th:case="409">Conflict: User already exists.</p>
+                        <p th:case="502">Bad Gateway: Issue connecting to Weather API.</p>
+                        <p th:case="500">Internal server error. Please try again later.</p>
+                        <p th:case="*">Unexpected error occurred. Please try again later.</p>
+                    </div>
                     <div class="mt-4">
-                        <a th:href="@{/index}" class="btn btn-primary me-2">Go Home</a>
+                        <a th:href="@{/index}" class="btn btn-warning me-2">Go Home</a>
                     </div>
                 </div>
             </div>
