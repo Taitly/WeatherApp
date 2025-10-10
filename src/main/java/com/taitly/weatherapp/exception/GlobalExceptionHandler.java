@@ -20,6 +20,7 @@ public class GlobalExceptionHandler {
 
         ModelAndView modelAndView = new ModelAndView("error");
         modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -30,6 +31,7 @@ public class GlobalExceptionHandler {
 
         ModelAndView modelAndView = new ModelAndView("error");
         modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -40,6 +42,7 @@ public class GlobalExceptionHandler {
 
         ModelAndView modelAndView = new ModelAndView("error");
         modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -49,7 +52,8 @@ public class GlobalExceptionHandler {
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
 
         ModelAndView modelAndView = new ModelAndView("error");
-        modelAndView.addObject("errorMessage", "Authentication error: " + ex.getMessage());
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -59,7 +63,8 @@ public class GlobalExceptionHandler {
         response.setStatus(HttpStatus.FORBIDDEN.value());
 
         ModelAndView modelAndView = new ModelAndView("error");
-        modelAndView.addObject("errorMessage", "Access denied: " + ex.getMessage());
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -69,7 +74,8 @@ public class GlobalExceptionHandler {
         response.setStatus(HttpStatus.BAD_GATEWAY.value());
 
         ModelAndView modelAndView = new ModelAndView("error");
-        modelAndView.addObject("errorMessage", "Weather service error: " + ex.getMessage());
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -79,7 +85,8 @@ public class GlobalExceptionHandler {
         response.setStatus(HttpStatus.BAD_REQUEST.value());
 
         ModelAndView modelAndView = new ModelAndView("error");
-        modelAndView.addObject("errorMessage", "Client error from Weather API: " + ex.getMessage());
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -89,7 +96,8 @@ public class GlobalExceptionHandler {
         response.setStatus(HttpStatus.BAD_GATEWAY.value());
 
         ModelAndView modelAndView = new ModelAndView("error");
-        modelAndView.addObject("errorMessage", "Server error from Weather API: " + ex.getMessage());
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
@@ -99,7 +107,8 @@ public class GlobalExceptionHandler {
         response.setStatus(HttpStatus.BAD_REQUEST.value());
 
         ModelAndView modelAndView = new ModelAndView("error");
-        modelAndView.addObject("errorMessage", "Invalid session ID: " + ex.getMessage());
+        modelAndView.addObject("errorMessage", ex.getMessage());
+        modelAndView.addObject("status", response.getStatus());
         return modelAndView;
     }
 
