@@ -66,7 +66,7 @@ public class SignUpController {
             log.info("User successfully registered with login: {}", userToSave.getLogin());
 
             log.info("Authenticating user with login: {}", userToSave.getLogin());
-            User authenticatedUser = userService.authenticate(userToSave.getLogin(), userToSave.getPassword())
+            User authenticatedUser = userService.authenticate(userRegistrationDto.getLogin(), userRegistrationDto.getPassword())
                     .orElseThrow();
             UUID uuid = userSessionService.createSession(authenticatedUser);
             Cookie cookie = cookieService.createCookie(uuid);
