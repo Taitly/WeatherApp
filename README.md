@@ -1,7 +1,7 @@
 # 🌤️ Weather App
 
 [![Java](https://img.shields.io/badge/Java-19-blue.svg)](https://www.java.com/)
-[![Gradle](https://img.shields.io/badge/Gradle-8.3-brightgreen.svg)](https://gradle.org/)
+[![Gradle](https://img.shields.io/badge/Gradle-8.8-brightgreen.svg)](https://gradle.org/)
 [![Spring](https://img.shields.io/badge/Spring-6.2.11-brightgreen.svg)](https://spring.io/projects/spring-framework)
 [![Hibernate](https://img.shields.io/badge/Hibernate-7.0.0.Final-orange.svg)](https://hibernate.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-42.7.7-blue.svg)](https://www.postgresql.org/)
@@ -65,11 +65,24 @@ The main page displays a list of added locations with the current temperature fo
 
 ---
 
-## 🗄 Architecture and database
+## 🗄 Database Architecture
 
-- Users table: `ID`, `Login`, `Password` (stored with BCrypt encryption)  
-- Locations table: `ID`, `Name`, `UserId`, `Latitude`, `Longitude`  
-- Sessions table: `UUID`, `UserId`, `ExpiresAt` — manual session management (without Spring Security)  
+**Users**
+- `ID` (int, primary key, auto-increment) — user ID
+- `Login` (varchar) — user login, username or email
+- `Password` (varchar) — password stored with encryption (e.g., BCrypt)
+
+**Locations**
+- `ID` (int, primary key, auto-increment) — location ID
+- `Name` (varchar) — location name
+- `UserId` (int) — user who added this location
+- `Latitude` (decimal) — latitude of the location
+- `Longitude` (decimal) — longitude of the location
+
+**Sessions**
+- `ID` (UUID, primary key) — session ID
+- `UserId` (int) — user for whom the session was created
+- `ExpiresAt` (datetime) — session expiration time (creation time plus N hours)
 
 ---
 
@@ -234,9 +247,14 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 -Dspring.profiles.active=dev
 ```
 
-6. Apply and save the configuration, then run or debug the Tomcat server directly from IntelliJ IDEA  
+6. Apply and save the configuration  
 
 ![Apply and run configuration](docs/images/intellij-apply-run-config.png)
+
+7. Then select and run or debug the Tomcat server directly from IntelliJ IDEA  
+
+![Select Tomcat](docs/images/intellij-select-tomcat.png)
+![Run Tomcat](docs/images/intellij-click-run.png)
 
 ---
 
