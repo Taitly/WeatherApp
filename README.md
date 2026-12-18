@@ -1,4 +1,4 @@
-# 🌤️ Weather App
+# Weather App
 
 [![Java](https://img.shields.io/badge/Java-19-blue.svg)](https://www.java.com/)
 [![Gradle](https://img.shields.io/badge/Gradle-8.8-brightgreen.svg)](https://gradle.org/)
@@ -13,26 +13,26 @@
 
 ---
 
-## 📖 About the project
+## About the project
 
 Users can register, log in, and add one or more locations (cities, villages, etc.) to their collection.
 The main page displays a list of added locations with the current temperature for each.
 
 ---
 
-## ✨ Key features
+## Key features
 
-- 🔐 User registration and authentication
-- ➕ Add, view, and delete locations in the personal collection
-- 🔍 Search locations by name
-- 🌡️ Display current weather for each location using the OpenWeatherMap API
-- 🍪 Session management via cookies to maintain user state
-- 💻 Clean and responsive UI with Bootstrap 5
-- ✅ Integration tests for core services
+- User registration and authentication
+- Add, view, and delete locations in the personal collection
+- Search locations by name
+- Display current weather for each location using the OpenWeatherMap API
+- Session management via cookies to maintain user state
+- Clean and responsive UI with Bootstrap 5
+- Integration tests for core services
 
 ---
 
-## 🛠 Technologies used
+## Technologies used
 
 ### Language & Build
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
@@ -65,7 +65,7 @@ The main page displays a list of added locations with the current temperature fo
 
 ---
 
-## 🗄 Database Architecture
+## Database Architecture
 
 **Users**
 - `ID` (int, primary key, auto-increment) — user ID
@@ -86,7 +86,7 @@ The main page displays a list of added locations with the current temperature fo
 
 ---
 
-## 🌐 Working with OpenWeatherMap API
+## Working with OpenWeatherMap API
 
 - Location search by name (uses the geocoding API)  
 - Getting weather by coordinates  
@@ -94,7 +94,7 @@ The main page displays a list of added locations with the current temperature fo
 
 ---
 
-## 🔑Obtaining your OpenWeatherMap API key
+## Obtaining your OpenWeatherMap API key
 
 To use the OpenWeatherMap API, you need an API key:
 
@@ -105,7 +105,7 @@ To use the OpenWeatherMap API, you need an API key:
 
 ---
 
-## 🚀 Running and setup
+## Running and setup
 
 1. **Clone the repository**
 
@@ -295,7 +295,7 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 
 ---
 
-## 🧪 Testing
+## Testing
 
 - Integration tests for user services, sessions, and OpenWeather API  
 - Uses a separate in-memory database for tests  
@@ -303,7 +303,7 @@ For convenient development, you can run the project directly from IntelliJ IDEA:
 
 ---
 
-## 📚 Source of the specification
+## Source of the specification
 
 This project is implemented according to the technical specification from the learning roadmap:
 [https://zhukovsd.github.io/java-backend-learning-course/projects/weather-viewer/](https://zhukovsd.github.io/java-backend-learning-course/projects/weather-viewer/)
